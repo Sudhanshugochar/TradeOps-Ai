@@ -1,3 +1,4 @@
+name: tradeops-spark
 services:
   spark:
     build: ./docker/spark
@@ -21,3 +22,4 @@ services:
       S3_GOLD_BUCKET: ${S3_GOLD_BUCKET}
 volumes:
   ivy_cache:
+
