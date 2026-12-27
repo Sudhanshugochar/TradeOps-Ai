@@ -12,3 +12,8 @@ data/raw/
 .terraform/
 *.tfstate*
 .databricks/
+
+spark-warehouse/
+metastore_db/
+derby.log
+.ivy2/

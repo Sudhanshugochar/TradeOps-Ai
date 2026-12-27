@@ -1,0 +1,23 @@
+services:
+  spark:
+    build: ./docker/spark
+    image: tradeops-spark:latest
+    working_dir: /app
+    mem_limit: 4g
+    volumes:
+      - type: bind
+        source: .
+        target: /app
+      - type: bind
+        source: ${USERPROFILE}/.aws
+        target: /root/.aws
+        read_only: true
+      - ivy_cache:/root/.ivy2
+    environment:
+      AWS_PROFILE: tradeops
+      AWS_REGION: ${AWS_REGION:-ap-south-1}
+      S3_BRONZE_BUCKET: ${S3_BRONZE_BUCKET}
+      S3_SILVER_BUCKET: ${S3_SILVER_BUCKET}
+      S3_GOLD_BUCKET: ${S3_GOLD_BUCKET}
+volumes:
+  ivy_cache:
