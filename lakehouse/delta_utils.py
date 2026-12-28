@@ -18,3 +18,7 @@ def upsert(spark: SparkSession, df: DataFrame, path: str, keys: list, order_col:
 
 def append_delta(df: DataFrame, path: str) -> None:
     df.write.format("delta").mode("append").save(path)
+
+def overwrite_delta(df: DataFrame, path: str) -> None:
+    """Replace a derived (Gold) table with a fresh, fully recomputed version."""
+    (df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(path))
